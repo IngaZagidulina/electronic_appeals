@@ -1,0 +1,606 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {{ appeal.number }}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 page-header">
+
+    <div>
+        <h1 class="mb-1">
+            {{ appeal.number }}
+        </h1>
+
+        <p class="page-subtitle mb-0">
+            {% trans "Обращение" %}
+        </p>
+    </div>
+
+    <a
+        href="{% url 'appeal_list' %}"
+        class="btn btn-outline-secondary"
+    >
+        ← {% trans "Назад к списку" %}
+    </a>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="card mb-4">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <span>
+                    {% trans "Информация об обращении" %}
+                </span>
+
+                <span
+                    class="badge status-badge"
+                    style="--status-color: {{ appeal.status.color|default:'#6c757d' }};"
+                >
+                    {{ appeal.status.name|default:"—" }}
+                </span>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Дата создания" %}
+                        </div>
+
+                        <div>
+                            {{ appeal.created_at|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Срок рассмотрения" %}
+                        </div>
+
+                        <div>
+                            {{ appeal.due_date|date:"d.m.Y" }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Осталось дней" %}
+                        </div>
+
+                        <div>
+                            <span class="badge text-bg-{{ appeal.days_left_color }}">
+                                {{ appeal.days_left_value }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Ответственный" %}
+                        </div>
+
+                        <div>
+                            {% if appeal.assignee %}
+                                {{ appeal.assignee.get_full_name|default:appeal.assignee.username }}
+                            {% else %}
+                                <span class="text-muted-soft">
+                                    {% trans "Не назначен" %}
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="mb-3">
+                    <div class="text-muted-soft small mb-1">
+                        {% trans "Заявитель" %}
+                    </div>
+
+                    <strong>
+                        {{ appeal.last_name }}
+                        {{ appeal.first_name }}
+                        {{ appeal.middle_name }}
+                    </strong>
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Email" %}
+                        </div>
+
+                        <a href="mailto:{{ appeal.email }}">
+                            {{ appeal.email }}
+                        </a>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="text-muted-soft small">
+                            {% trans "Телефон" %}
+                        </div>
+
+                        {{ appeal.phone|default:"—" }}
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <div class="text-muted-soft small mb-1">
+                        {% trans "Тема" %}
+                    </div>
+
+                    <h2 class="h5 mb-0">
+                        {{ appeal.subject }}
+                    </h2>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <div class="text-muted-soft small mb-1">
+                        {% trans "Текст обращения" %}
+                    </div>
+
+                    <div class="surface-panel">
+                        {{ appeal.text|linebreaks }}
+                    </div>
+
+                </div>
+
+                {% if appeal.needs_decision %}
+                    <div class="alert alert-warning mb-2">
+                        <strong>{% trans "Требуется решение сотрудника." %}</strong>
+                        {% if appeal.is_repeated %}
+                            <div>
+                                {% trans "Возможно повторное обращение: заявителю уже неоднократно давались ответы на этот вопрос." %}
+                            </div>
+                        {% endif %}
+                        {% if appeal.has_profanity %}
+                            <div>
+                                {% trans "В тексте обнаружена ненормативная лексика (автоматическая проверка может ошибаться)." %}
+                            </div>
+                        {% endif %}
+                        <div class="small mt-1">
+                            {% trans "Обращение не отклонено автоматически. Если оно не подлежит рассмотрению по существу (ст. 11 Федерального закона № 59-ФЗ), установите статус «Отклонено» с указанием основания — заявитель получит уведомление." %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if appeal.consent_at %}
+                    <div class="small text-muted-soft mb-2">
+                        {% trans "Согласие на обработку персональных данных:" %}
+                        {{ appeal.consent_at|date:"d.m.Y H:i" }}
+                    </div>
+                {% endif %}
+
+                {% if appeal.answer_date %}
+                    <div class="alert alert-success mb-0">
+                        <strong>{% trans "Дата ответа:" %}</strong>
+                        {{ appeal.answer_date|date:"d.m.Y H:i" }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% if appeal.attachments.all %}
+
+            <div class="card mb-4">
+
+                <div class="card-header">
+                    {% trans "Вложения" %}
+                </div>
+
+                <div class="card-body">
+
+                    <ul class="list-group list-group-flush">
+
+                        {% for attachment in appeal.attachments.all %}
+
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+
+                                <span>
+                                    {{ attachment.original_name }}
+                                </span>
+
+                                <a
+                                    href="{% url 'attachment_download' attachment.pk %}"
+                                    class="btn btn-sm btn-outline-primary"
+                                >
+                                    {% trans "Скачать" %}
+                                </a>
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+        <div class="card">
+
+            <div class="card-header">
+                {% trans "История обращения" %}
+            </div>
+
+            <div class="card-body">
+
+                {% if history %}
+
+                    <div>
+
+                        {% for item in history %}
+
+                            <div class="timeline-item">
+
+                                <div class="d-flex justify-content-between flex-wrap gap-2">
+
+                                    <strong>
+                                        {% if item.status_from and item.status_from != item.status_to %}
+                                            {{ item.status_from.name }}
+                                            →
+                                        {% endif %}
+
+                                        {% if item.status_to %}
+                                            {{ item.status_to.name }}
+                                        {% endif %}
+                                    </strong>
+
+                                    <small class="text-muted-soft">
+                                        {{ item.created_at|date:"d.m.Y H:i" }}
+                                    </small>
+
+                                </div>
+
+                                {% if item.comment %}
+                                    <div class="mt-2">
+                                        {{ item.comment|linebreaks }}
+                                    </div>
+                                {% endif %}
+
+                                {% if item.user %}
+                                    <small class="text-muted-soft">
+                                        {% trans "Пользователь:" %}
+                                        {{ item.user.get_full_name|default:item.user.username }}
+                                    </small>
+                                {% endif %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="text-muted-soft mb-0">
+                        {% trans "История пока пуста." %}
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        {% if appeal.status.name == "Новое" or not appeal.assignee %}
+            {% if appeal.status.name != "Выполнено" and appeal.status.name != "Отклонено" %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form
+                            method="post"
+                            action="{% url 'appeal_take' appeal.pk %}"
+                        >
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success w-100">
+                                {% trans "Взять в работу" %}
+                            </button>
+                        </form>
+                        <div class="small text-muted-soft mt-2">
+                            {% trans "Вы станете ответственным, статус изменится на «В работе»." %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <div class="card mb-4">
+
+            <div class="card-header">
+                {% trans "Изменить статус" %}
+            </div>
+
+            <div class="card-body">
+
+                <form
+                    method="post"
+                    action="{% url 'appeal_change_status' appeal.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        {{ status_form.status }}
+
+                        {% for error in status_form.status.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ status_form.comment }}
+
+                        {% for error in status_form.comment.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="small text-muted-soft mb-3">
+                        {% trans "Для статусов «Выполнено» и «Отклонено» комментарий обязателен: он направляется заявителю как решение по обращению." %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        {% trans "Изменить статус" %}
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="card mb-4">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+
+                <span>
+                    {% trans "Ответить заявителю" %}
+                </span>
+
+                <button
+                    type="button"
+                    id="reply-expand-toggle"
+                    class="btn btn-sm btn-outline-secondary"
+                    aria-expanded="false"
+                    aria-controls="reply-advanced-fields"
+                >
+                    <span id="reply-expand-label">
+                        {% trans "Развернуть" %}
+                    </span>
+                </button>
+
+            </div>
+
+            <div class="card-body">
+
+                {% if reply_templates %}
+                    <div class="mb-3">
+                        <label
+                            class="form-label"
+                            for="reply-template-select"
+                        >
+                            {% trans "Шаблон ответа" %}
+                        </label>
+
+                        <select
+                            id="reply-template-select"
+                            class="form-select"
+                        >
+                            <option value="">
+                                {% trans "— свой текст —" %}
+                            </option>
+
+                            {% for template in reply_templates %}
+                                <option
+                                    value="{{ template.pk }}"
+                                    data-text="{{ template.text }}"
+                                >
+                                    {{ template.title }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endif %}
+
+                <form
+                    method="post"
+                    action="{% url 'appeal_reply' appeal.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    {{ reply_form.text }}
+
+                    {% for error in reply_form.text.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                    <div id="reply-advanced-fields" class="mt-3 d-none">
+
+                        <label
+                            class="form-label"
+                            for="{{ reply_form.signature.id_for_label }}"
+                        >
+                            {% trans "Подпись" %}
+                        </label>
+
+                        {{ reply_form.signature }}
+
+                        {% for error in reply_form.signature.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-success w-100 mt-3"
+                    >
+                        {% trans "Отправить ответ" %}
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                {% trans "Перенаправить" %}
+            </div>
+
+            <div class="card-body">
+
+                <form
+                    method="post"
+                    action="{% url 'appeal_forward' appeal.pk %}"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        {{ forward_form.assignee }}
+
+                        {% for error in forward_form.assignee.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ forward_form.comment }}
+
+                        {% for error in forward_form.comment.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning w-100"
+                    >
+                        {% trans "Перенаправить ответственному" %}
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    // Подстановка текста выбранного шаблона в поле ответа.
+    // Сотрудник может отредактировать текст после подстановки —
+    // выбор шаблона просто даёт быстрый старт, а не жёстко
+    // привязывает ответ к шаблону.
+    const templateSelect = document.getElementById(
+        "reply-template-select"
+    );
+    const replyTextarea = document.getElementById("id_text");
+
+    if (templateSelect && replyTextarea) {
+        templateSelect.addEventListener("change", function () {
+            const selected = templateSelect.selectedOptions[0];
+
+            if (selected && selected.dataset.text) {
+                replyTextarea.value = selected.dataset.text;
+            }
+        });
+    }
+
+    // "Раскрытие" окна ответа — как в почтовых клиентах: по
+    // умолчанию окно компактное, кнопка "Развернуть" увеличивает
+    // поле текста и показывает поле подписи для правки. Текст
+    // меток переведён на сервере — тег trans внутри тега script
+    // обрабатывается так же, как и в остальном шаблоне.
+    const EXPAND_LABEL = "{% trans 'Развернуть' %}";
+    const COLLAPSE_LABEL = "{% trans 'Свернуть' %}";
+
+    const expandToggle = document.getElementById(
+        "reply-expand-toggle"
+    );
+    const advancedFields = document.getElementById(
+        "reply-advanced-fields"
+    );
+    const expandLabel = document.getElementById(
+        "reply-expand-label"
+    );
+
+    if (expandToggle && advancedFields && expandLabel) {
+        expandToggle.addEventListener("click", function () {
+            const isExpanded = (
+                expandToggle.getAttribute("aria-expanded") === "true"
+            );
+
+            expandToggle.setAttribute(
+                "aria-expanded",
+                String(!isExpanded)
+            );
+
+            advancedFields.classList.toggle("d-none", isExpanded);
+            expandLabel.textContent = (
+                isExpanded ? EXPAND_LABEL : COLLAPSE_LABEL
+            );
+
+            if (replyTextarea) {
+                replyTextarea.classList.toggle(
+                    "reply-textarea-expanded",
+                    !isExpanded
+                );
+            }
+        });
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}
+    {% trans "Аналитика" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 page-header">
+
+    <div>
+        <h1 class="mb-1">
+            {% trans "Аналитика обращений" %}
+        </h1>
+
+        <p class="page-subtitle mb-0">
+            {% trans "Основные показатели работы с обращениями" %}
+        </p>
+    </div>
+
+    <div class="btn-group">
+
+        <a
+            href="?export=csv"
+            class="btn btn-outline-primary"
+        >
+            CSV
+        </a>
+
+        <a
+            href="?export=xlsx"
+            class="btn btn-outline-primary"
+        >
+            XLSX
+        </a>
+
+    </div>
+
+</div>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Всего" %}
+            </div>
+            <div class="stat-value">
+                {{ total_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Выполнено" %}
+            </div>
+            <div class="stat-value" style="color: var(--color-success);">
+                {{ completed_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Отклонено" %}
+            </div>
+            <div class="stat-value" style="color: var(--color-danger);">
+                {{ rejected_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Просрочено" %}
+            </div>
+            <div class="stat-value" style="color: var(--color-danger);">
+                {{ overdue_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Повторные" %}
+            </div>
+            <div class="stat-value" style="color: var(--color-warning);">
+                {{ repeated_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Требуют решения" %}
+            </div>
+            <div class="stat-value" style="color: var(--color-warning);">
+                {{ needs_decision_count }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-4 col-lg-2">
+        <div class="stat-tile">
+            <div class="stat-label">
+                {% trans "Без ответа" %}
+            </div>
+            <div class="stat-value">
+                {{ unanswered_count }}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-6">
+
+        <div class="card h-100">
+
+            <div class="card-header">
+                {% trans "Обращения по статусам" %}
+            </div>
+
+            <div class="card-body">
+
+                <div class="chart-frame">
+                    <canvas id="statusChart" role="img" aria-label="{% trans 'Обращения по статусам' %}"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card h-100">
+
+            <div class="card-header">
+                {% trans "Обращения по ответственным" %}
+            </div>
+
+            <div class="card-body">
+
+                <div class="chart-frame">
+                    <canvas id="assigneeChart" role="img" aria-label="{% trans 'Обращения по ответственным' %}"></canvas>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-header">
+        {% trans "Статистика по статусам" %}
+    </div>
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table mb-0">
+
+                <thead>
+
+                <tr>
+                    <th>{% trans "Статус" %}</th>
+                    <th>{% trans "Количество" %}</th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in status_stats %}
+
+                    <tr>
+                        <td>
+                            <span
+                                class="badge status-badge"
+                                style="--status-color: {{ item.status__color|default:'#6c757d' }};"
+                            >
+                                {{ item.status__name|default:"Без статуса" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ item.count }}
+                        </td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="2" class="text-center text-muted-soft py-4">
+                            {% trans "Данных нет." %}
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{{ status_labels|json_script:"status-labels" }}
+{{ status_values|json_script:"status-values" }}
+{{ status_colors|json_script:"status-colors" }}
+{{ assignee_labels|json_script:"assignee-labels" }}
+{{ assignee_values|json_script:"assignee-values" }}
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'appeals/vendor/chartjs/chart.umd.min.js' %}"></script>
+
+<script>
+    const statusLabels = JSON.parse(
+        document.getElementById("status-labels").textContent
+    );
+
+    const statusValues = JSON.parse(
+        document.getElementById("status-values").textContent
+    );
+
+    const statusColors = JSON.parse(
+        document.getElementById("status-colors").textContent
+    );
+
+    const assigneeLabels = JSON.parse(
+        document.getElementById("assignee-labels").textContent
+    );
+
+    const assigneeValues = JSON.parse(
+        document.getElementById("assignee-values").textContent
+    );
+
+    Chart.defaults.font.family =
+        "Inter, -apple-system, 'Segoe UI', Roboto, sans-serif";
+    Chart.defaults.color = "#6b7085";
+
+    const statusCanvas = document.getElementById("statusChart");
+
+    if (statusCanvas) {
+        new Chart(statusCanvas, {
+            type: "doughnut",
+            data: {
+                labels: statusLabels,
+                datasets: [
+                    {
+                        data: statusValues,
+                        backgroundColor: statusColors,
+                        borderWidth: 2,
+                        borderColor: "#ffffff"
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: "bottom",
+                        labels: { boxWidth: 12, padding: 16 }
+                    }
+                }
+            }
+        });
+    }
+
+    const assigneeCanvas = document.getElementById("assigneeChart");
+
+    if (assigneeCanvas) {
+        new Chart(assigneeCanvas, {
+            type: "bar",
+            data: {
+                labels: assigneeLabels,
+                datasets: [
+                    {
+                        label: "{% trans 'Количество обращений' %}",
+                        data: assigneeValues,
+                        backgroundColor: "#3454d1",
+                        borderRadius: 6,
+                        maxBarThickness: 42
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        },
+                        grid: { color: "#e4e6f0" }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}

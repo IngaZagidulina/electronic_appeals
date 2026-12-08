@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Список обращений" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 page-header">
+
+    <div>
+        <h1 class="mb-1">
+            {% trans "Обращения" %}
+        </h1>
+
+        <p class="page-subtitle mb-0">
+            {% trans "Работа с зарегистрированными обращениями" %}
+        </p>
+    </div>
+
+    <div class="d-flex gap-2">
+
+        <a
+            href="{% url 'appeal_create' %}"
+            class="btn btn-primary"
+        >
+            + {% trans "Новое обращение" %}
+        </a>
+
+    </div>
+
+</div>
+
+<div class="card mb-4">
+
+    <div class="card-header">
+        {% trans "Фильтры" %}
+    </div>
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row">
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">
+                        {% trans "Статус" %}
+                    </label>
+
+                    {{ form.status }}
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">
+                        {% trans "Ответственный" %}
+                    </label>
+
+                    {{ form.assignee }}
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">
+                        {% trans "Дата от" %}
+                    </label>
+
+                    {{ form.date_from }}
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">
+                        {% trans "Дата до" %}
+                    </label>
+
+                    {{ form.date_to }}
+                </div>
+
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="row align-items-end">
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">
+                        {% trans "Поиск" %}
+                    </label>
+
+                    {{ form.search }}
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <div class="form-check mt-4">
+                        {{ form.only_overdue }}
+
+                        <label
+                            class="form-check-label"
+                            for="{{ form.only_overdue.id_for_label }}"
+                        >
+                            {% trans "Только просроченные" %}
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        {{ form.show_all }}
+
+                        <label
+                            class="form-check-label"
+                            for="{{ form.show_all.id_for_label }}"
+                        >
+                            {% trans "Показать все" %}
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        {{ form.only_needs_decision }}
+
+                        <label
+                            class="form-check-label"
+                            for="{{ form.only_needs_decision.id_for_label }}"
+                        >
+                            {% trans "Требуют решения" %}
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        {% trans "Применить" %}
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-body p-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead>
+
+                <tr>
+                    <th>{% trans "Номер" %}</th>
+                    <th>{% trans "Дата" %}</th>
+                    <th>{% trans "Заявитель" %}</th>
+                    <th>{% trans "Тема" %}</th>
+                    <th>{% trans "Статус" %}</th>
+                    <th>{% trans "Ответственный" %}</th>
+                    <th>{% trans "Срок" %}</th>
+                    <th>{% trans "Осталось" %}</th>
+                    <th>{% trans "Признаки" %}</th>
+                    <th></th>
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for appeal in page_obj %}
+
+                    <tr>
+
+                        <td>
+                            <a
+                                href="{% url 'appeal_detail' appeal.pk %}"
+                                class="fw-bold text-decoration-none text-nowrap"
+                            >
+                                {{ appeal.number }}
+                            </a>
+                        </td>
+
+                        <td class="text-muted-soft">
+                            {{ appeal.created_at|date:"d.m.Y H:i" }}
+                        </td>
+
+                        <td>
+                            <div>
+                                {{ appeal.last_name }}
+                                {{ appeal.first_name }}
+                            </div>
+
+                            {% if appeal.middle_name %}
+                                <div class="small text-muted-soft">
+                                    {{ appeal.middle_name }}
+                                </div>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ appeal.subject|truncatechars:50 }}
+                        </td>
+
+                        <td>
+                            <span
+                                class="badge status-badge"
+                                style="--status-color: {{ appeal.status.color|default:'#6c757d' }};"
+                            >
+                                {{ appeal.status.name|default:"—" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if appeal.assignee %}
+                                {{ appeal.assignee.get_full_name|default:appeal.assignee.username }}
+                            {% else %}
+                                <span class="text-muted-soft">
+                                    {% trans "Не назначен" %}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td class="text-muted-soft">
+                            {{ appeal.due_date|date:"d.m.Y" }}
+                        </td>
+
+                        <td>
+                            <span class="badge text-bg-{{ appeal.days_left_color }}">
+                                {{ appeal.days_left_value }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if appeal.is_repeated %}
+                                <span class="badge text-bg-warning" title="{% trans 'Возможно повторное обращение' %}">
+                                    {% trans "Повтор" %}
+                                </span>
+                            {% endif %}
+                            {% if appeal.has_profanity %}
+                                <span class="badge text-bg-danger" title="{% trans 'Ненормативная лексика' %}">
+                                    {% trans "Лексика" %}
+                                </span>
+                            {% endif %}
+                            {% if not appeal.needs_decision %}
+                                <span class="text-muted-soft">—</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="text-end">
+                            <a
+                                href="{% url 'appeal_detail' appeal.pk %}"
+                                class="btn btn-sm btn-outline-primary"
+                            >
+                                {% trans "Открыть" %}
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="10" class="text-center py-5 text-muted-soft">
+                            {% trans "Обращения не найдены." %}
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% if page_obj.has_other_pages %}
+
+    <nav class="mt-4" aria-label="{% trans 'Пагинация' %}">
+
+        <ul class="pagination justify-content-center">
+
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?{% for key, value in request.GET.items %}{% if key != 'page' and value %}{{ key }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}"
+                    >
+                        {% trans "Предыдущая" %}
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="page-item active">
+                <span class="page-link">
+                    {{ page_obj.number }} {% trans "из" %} {{ page_obj.paginator.num_pages }}
+                </span>
+            </li>
+
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?{% for key, value in request.GET.items %}{% if key != 'page' and value %}{{ key }}={{ value|urlencode }}&amp;{% endif %}{% endfor %}page={{ page_obj.next_page_number }}"
+                    >
+                        {% trans "Следующая" %}
+                    </a>
+                </li>
+            {% endif %}
+
+        </ul>
+
+    </nav>
+
+{% endif %}
+
+{% endblock %}

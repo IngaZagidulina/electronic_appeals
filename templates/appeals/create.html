@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Подать обращение" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+
+        <div class="form-hero">
+            <h1 class="h3 mb-2">
+                {% trans "Новое обращение" %}
+            </h1>
+            <p>
+                {% trans "После отправки вы получите регистрационный номер и срок рассмотрения." %}
+            </p>
+        </div>
+
+        <div class="card">
+
+            <div class="card-body p-4 p-md-5">
+
+                <form method="post" enctype="multipart/form-data" novalidate>
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {% for error in form.non_field_errors %}
+                                <div>{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-section-title">
+                        {% trans "Заявитель" %}
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.last_name.id_for_label }}" class="form-label">
+                                {% trans "Фамилия" %} *
+                            </label>
+
+                            {{ form.last_name }}
+
+                            {% for error in form.last_name.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.first_name.id_for_label }}" class="form-label">
+                                {% trans "Имя" %} *
+                            </label>
+
+                            {{ form.first_name }}
+
+                            {% for error in form.first_name.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label for="{{ form.middle_name.id_for_label }}" class="form-label">
+                                {% trans "Отчество" %}
+                            </label>
+
+                            {{ form.middle_name }}
+
+                            {% for error in form.middle_name.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                {% trans "Email" %} *
+                            </label>
+
+                            {{ form.email }}
+
+                            {% for error in form.email.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.phone.id_for_label }}" class="form-label">
+                                {% trans "Телефон" %}
+                            </label>
+
+                            {{ form.phone }}
+
+                            {% for error in form.phone.errors %}
+                                <div class="text-danger small mt-1">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="form-section-title">
+                        {% trans "Обращение" %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.subject.id_for_label }}" class="form-label">
+                            {% trans "Тема обращения" %} *
+                        </label>
+
+                        {{ form.subject }}
+
+                        {% for error in form.subject.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.text.id_for_label }}" class="form-label">
+                            {% trans "Текст обращения" %} *
+                        </label>
+
+                        {{ form.text }}
+
+                        {% for error in form.text.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="{{ form.files.id_for_label }}" class="form-label">
+                            {% trans "Файлы" %}
+                        </label>
+
+                        {{ form.files }}
+
+                        <div class="form-text">
+                            {% trans "Можно прикрепить несколько файлов." %}
+                            {{ form.files.help_text }}
+                        </div>
+
+                        {% for error in form.files.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            {{ form.consent }}
+                            <label for="{{ form.consent.id_for_label }}" class="form-check-label">
+                                {{ form.consent.label }}<span class="text-danger">*</span>
+                            </label>
+                        </div>
+
+                        <div class="form-text">
+                            {% trans "Персональные данные обрабатываются в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» исключительно для рассмотрения обращения и направления ответа." %}
+                            {% if personal_data_policy_url %}
+                                <a href="{{ personal_data_policy_url }}" target="_blank" rel="noopener">
+                                    {% trans "Политика обработки персональных данных" %}
+                                </a>
+                            {% endif %}
+                        </div>
+
+                        {% for error in form.consent.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-2">
+
+                        <a
+                            href="{% url 'appeal_create' %}"
+                            class="btn btn-outline-secondary"
+                        >
+                            {% trans "Очистить" %}
+                        </a>
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            {% trans "Отправить обращение" %}
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

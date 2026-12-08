@@ -1,0 +1,175 @@
+{% load i18n %}
+<header class="app-header">
+    <nav class="navbar navbar-expand-xl">
+        <div class="container">
+
+            <a class="app-brand" href="{% url 'appeal_create' %}">
+                <span class="app-brand-mark" aria-hidden="true">У</span>
+                <span>{% trans "Обращения факультета" %}</span>
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarContent"
+                aria-controls="navbarContent"
+                aria-expanded="false"
+                aria-label="{% trans 'Навигация' %}"
+            >
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <ul class="navbar-nav app-nav mb-2 mb-xl-0">
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link{% if request.resolver_match.url_name == 'appeal_create' %} active{% endif %}"
+                            href="{% url 'appeal_create' %}"
+                        >
+                            {% trans "Подать обращение" %}
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link{% if request.resolver_match.url_name == 'appeal_status_check' %} active{% endif %}"
+                            href="{% url 'appeal_status_check' %}"
+                        >
+                            {% trans "Проверить статус" %}
+                        </a>
+                    </li>
+
+                    {% if user.is_authenticated %}
+                        {% if user.is_superuser or user.profile.is_responsible or user.profile.is_admin_user %}
+
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link{% if request.resolver_match.url_name == 'appeal_list' or request.resolver_match.url_name == 'appeal_detail' %} active{% endif %}"
+                                    href="{% url 'appeal_list' %}"
+                                >
+                                    {% trans "Обращения" %}
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link{% if request.resolver_match.url_name == 'analytics' %} active{% endif %}"
+                                    href="{% url 'analytics' %}"
+                                >
+                                    {% trans "Аналитика" %}
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link{% if request.resolver_match.url_name == 'reply_template_list' or request.resolver_match.url_name == 'reply_template_create' or request.resolver_match.url_name == 'reply_template_edit' %} active{% endif %}"
+                                    href="{% url 'reply_template_list' %}"
+                                >
+                                    {% trans "Шаблоны ответов" %}
+                                </a>
+                            </li>
+
+                        {% endif %}
+                    {% endif %}
+
+                </ul>
+
+                <ul class="navbar-nav align-items-xl-center gap-xl-1 ms-xl-auto app-nav-actions">
+
+                    <li class="nav-item dropdown">
+                        <a
+                            class="nav-link dropdown-toggle"
+                            href="#"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+                            {% if LANGUAGE_CODE == "ru" %}
+                                Русский
+                            {% else %}
+                                English
+                            {% endif %}
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+
+                            <li>
+                                <a
+                                    class="dropdown-item{% if LANGUAGE_CODE == 'ru' %} active{% endif %}"
+                                    href="{% url 'set_language' 'ru' %}"
+                                >
+                                    Русский
+                                </a>
+                            </li>
+
+                            <li>
+                                <a
+                                    class="dropdown-item{% if LANGUAGE_CODE == 'en' %} active{% endif %}"
+                                    href="{% url 'set_language' 'en' %}"
+                                >
+                                    English
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                    {% if user.is_authenticated %}
+
+                        <li class="nav-item dropdown ms-xl-2">
+
+                            <a
+                                class="nav-link dropdown-toggle app-user-chip"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="app-user-avatar">
+                                    {{ user.get_username|slice:":1"|upper }}
+                                </span>
+                                <span class="app-user-name">{{ user.get_full_name|default:user.get_username }}</span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <form
+                                        method="post"
+                                        action="{% url 'logout' %}"
+                                        class="px-3 py-1"
+                                    >
+                                        {% csrf_token %}
+                                        <button
+                                            type="submit"
+                                            class="btn btn-sm btn-outline-secondary w-100"
+                                        >
+                                            {% trans "Выйти" %}
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a
+                                class="btn btn-primary btn-sm ms-xl-2"
+                                href="{% url 'login' %}"
+                            >
+                                {% trans "Войти" %}
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>

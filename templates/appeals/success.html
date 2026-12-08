@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Обращение принято" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-6">
+
+        <div class="card text-center">
+
+            <div class="card-body p-5">
+
+                <div class="success-check mb-4">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <h1 class="h3 mb-3">
+                    {% trans "Обращение успешно принято" %}
+                </h1>
+
+                <p class="text-muted-soft">
+                    {% trans "Ваше обращение зарегистрировано в системе." %}
+                </p>
+
+                <div class="surface-panel mt-4">
+                    <div class="small text-muted-soft mb-1">
+                        {% trans "Номер обращения" %}
+                    </div>
+
+                    <div class="fs-3 fw-bold">
+                        {{ number }}
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3 mb-4">
+                    <strong>{% trans "Срок рассмотрения:" %}</strong>
+                    {{ due_date }}
+                </div>
+
+                <p class="small text-muted-soft">
+                    {% trans "Сохраните номер обращения для дальнейшего обращения в факультет." %}
+                </p>
+
+                <a
+                    href="{% url 'appeal_create' %}"
+                    class="btn btn-primary px-4"
+                >
+                    {% trans "Подать новое обращение" %}
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% trans "Вход" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-shell">
+
+    <div class="row justify-content-center w-100">
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card auth-card">
+
+                <div class="auth-card-header text-center">
+                    <div class="app-brand-mark mx-auto mb-3">
+                        Ф
+                    </div>
+                    <h1 class="h4 mb-1 text-white">
+                        {% trans "Вход в систему" %}
+                    </h1>
+                    <p class="mb-0" style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">
+                        {% trans "Обращения факультета" %}
+                    </p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {% trans "Неверное имя пользователя или пароль." %}
+                        </div>
+                    {% endif %}
+
+                    {% if next %}
+                        {% if user.is_authenticated %}
+                            <div class="alert alert-warning">
+                                {% trans "У вашей учетной записи нет доступа к этой странице." %}
+                            </div>
+                        {% endif %}
+                    {% endif %}
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label
+                                for="{{ form.username.id_for_label }}"
+                                class="form-label"
+                            >
+                                {% trans "Имя пользователя" %}
+                            </label>
+
+                            <input
+                                type="text"
+                                name="{{ form.username.html_name }}"
+                                id="{{ form.username.id_for_label }}"
+                                class="form-control"
+                                autocomplete="username"
+                                required
+                                autofocus
+                                value="{{ form.username.value|default:'' }}"
+                            >
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label
+                                for="{{ form.password.id_for_label }}"
+                                class="form-label"
+                            >
+                                {% trans "Пароль" %}
+                            </label>
+
+                            <input
+                                type="password"
+                                name="{{ form.password.html_name }}"
+                                id="{{ form.password.id_for_label }}"
+                                class="form-control"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+                        {% if next %}
+                            <input
+                                type="hidden"
+                                name="next"
+                                value="{{ next }}"
+                            >
+                        {% endif %}
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary w-100"
+                        >
+                            {% trans "Войти" %}
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

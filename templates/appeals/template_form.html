@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+    {% if is_create %}
+        {% trans "Новый шаблон ответа" %}
+    {% else %}
+        {% trans "Изменить шаблон ответа" %}
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 page-header">
+
+    <div>
+        <h1 class="mb-1">
+            {% if is_create %}
+                {% trans "Новый шаблон ответа" %}
+            {% else %}
+                {% trans "Изменить шаблон ответа" %}
+            {% endif %}
+        </h1>
+
+        <p class="page-subtitle mb-0">
+            {% if template_obj %}
+                {{ template_obj.title }}
+            {% endif %}
+        </p>
+    </div>
+
+    <a
+        href="{% url 'reply_template_list' %}"
+        class="btn btn-outline-secondary"
+    >
+        ← {% trans "К списку шаблонов" %}
+    </a>
+
+</div>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger py-2">
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.title.id_for_label }}">
+                    {% trans "Название" %}
+                </label>
+
+                {{ form.title }}
+
+                {% for error in form.title.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="{{ form.text.id_for_label }}">
+                    {% trans "Текст шаблона" %}
+                </label>
+
+                {{ form.text }}
+
+                {% for error in form.text.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    {% if is_create %}
+                        {% trans "Создать шаблон" %}
+                    {% else %}
+                        {% trans "Сохранить" %}
+                    {% endif %}
+                </button>
+
+                <a href="{% url 'reply_template_list' %}" class="btn btn-outline-secondary">
+                    {% trans "Отмена" %}
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

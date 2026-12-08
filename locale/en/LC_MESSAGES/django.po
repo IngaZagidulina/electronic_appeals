@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: appeals\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Электронные обращения факультета"
+msgstr "Electronic Faculty Appeals"
+
+msgid "Обращения факультета"
+msgstr "Faculty Appeals"
+
+msgid "Навигация"
+msgstr "Navigation"
+
+msgid "Подать обращение"
+msgstr "Submit an appeal"
+
+msgid "Обращения"
+msgstr "Appeals"
+
+msgid "Аналитика"
+msgstr "Analytics"
+
+msgid "Выйти"
+msgstr "Log out"
+
+msgid "Войти"
+msgstr "Log in"
+
+msgid "Закрыть"
+msgstr "Close"
+
+msgid "Новое обращение"
+msgstr "New appeal"
+
+msgid "После отправки обращению будет автоматически присвоен номер. Срок рассмотрения — 30 календарных дней."
+msgstr "After submission, the appeal will receive a number automatically. The processing period is 30 calendar days."
+
+msgid "Фамилия"
+msgstr "Last name"
+
+msgid "Имя"
+msgstr "First name"
+
+msgid "Отчество"
+msgstr "Middle name"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Телефон"
+msgstr "Phone"
+
+msgid "Тема обращения"
+msgstr "Appeal subject"
+
+msgid "Текст обращения"
+msgstr "Appeal text"
+
+msgid "Файлы"
+msgstr "Files"
+
+msgid "Можно прикрепить несколько файлов. Разрешены PDF, DOC, DOCX, TXT, JPG, JPEG и PNG. Максимальный размер одного файла — 5 МБ."
+msgstr "You can attach multiple files. PDF, DOC, DOCX, TXT, JPG, JPEG and PNG files are allowed. The maximum size of one file is 5 MB."
+
+msgid "Очистить"
+msgstr "Clear"
+
+msgid "Отправить обращение"
+msgstr "Submit appeal"
+
+msgid "Обращение успешно принято"
+msgstr "Appeal submitted successfully"
+
+msgid "Ваше обращение зарегистрировано в системе."
+msgstr "Your appeal has been registered in the system."
+
+msgid "Номер обращения"
+msgstr "Appeal number"
+
+msgid "Срок рассмотрения:"
+msgstr "Processing deadline:"
+
+msgid "Сохраните номер обращения для дальнейшего обращения в факультет."
+msgstr "Save the appeal number for future communication with the faculty."
+
+msgid "Подать новое обращение"
+msgstr "Submit another appeal"
+
+msgid "Работа с зарегистрированными обращениями"
+msgstr "Work with registered appeals"
+
+msgid "Фильтры"
+msgstr "Filters"
+
+msgid "Статус"
+msgstr "Status"
+
+msgid "Ответственный"
+msgstr "Assignee"
+
+msgid "Дата от"
+msgstr "Date from"
+
+msgid "Дата до"
+msgstr "Date to"
+
+msgid "Поиск"
+msgstr "Search"
+
+msgid "Только просроченные"
+msgstr "Overdue only"
+
+msgid "Применить"
+msgstr "Apply"
+
+msgid "Номер"
+msgstr "Number"
+
+msgid "Дата"
+msgstr "Date"
+
+msgid "Заявитель"
+msgstr "Applicant"
+
+msgid "Тема"
+msgstr "Subject"
+
+msgid "Срок"
+msgstr "Deadline"
+
+msgid "Осталось"
+msgstr "Days left"
+
+msgid "Повторное"
+msgstr "Repeated"
+
+msgid "Действия"
+msgstr "Actions"
+
+msgid "Не назначен"
+msgstr "Not assigned"
+
+msgid "Да"
+msgstr "Yes"
+
+msgid "Нет"
+msgstr "No"
+
+msgid "Открыть"
+msgstr "Open"
+
+msgid "Обращения не найдены."
+msgstr "No appeals found."
+
+msgid "Пагинация"
+msgstr "Pagination"
+
+msgid "Предыдущая"
+msgstr "Previous"
+
+msgid "Следующая"
+msgstr "Next"
+
+msgid "Обращение"
+msgstr "Appeal"
+
+msgid "Назад к списку"
+msgstr "Back to list"
+
+msgid "Информация об обращении"
+msgstr "Appeal information"
+
+msgid "Дата создания"
+msgstr "Created"
+
+msgid "Срок рассмотрения"
+msgstr "Processing deadline"
+
+msgid "Осталось дней"
+msgstr "Days left"
+
+msgid "Внимание:"
+msgstr "Warning:"
+
+msgid "обращение определено системой как повторное."
+msgstr "the appeal has been identified as repeated."
+
+msgid "Дата ответа:"
+msgstr "Response date:"
+
+msgid "Вложения"
+msgstr "Attachments"
+
+msgid "История обращения"
+msgstr "Appeal history"
+
+msgid "Пользователь:"
+msgstr "User:"
+
+msgid "История пока пуста."
+msgstr "The history is empty."
+
+msgid "Изменить статус"
+msgstr "Change status"
+
+msgid "Ответить заявителю"
+msgstr "Reply to applicant"
+
+msgid "Отправить ответ"
+msgstr "Send reply"
+
+msgid "Перенаправить"
+msgstr "Forward"
+
+msgid "Перенаправить ответственному"
+msgstr "Forward to assignee"
+
+msgid "Ответ на обращение"
+msgstr "Reply to appeal"
+
+msgid "Текст ответа"
+msgstr "Reply text"
+
+msgid "Отмена"
+msgstr "Cancel"
+
+msgid "Перенаправление обращения"
+msgstr "Forward appeal"
+
+msgid "Комментарий"
+msgstr "Comment"
+
+msgid "Аналитика обращений"
+msgstr "Appeal analytics"
+
+msgid "Основные показатели работы с обращениями"
+msgstr "Key appeal processing indicators"
+
+msgid "Всего"
+msgstr "Total"
+
+msgid "Выполнено"
+msgstr "Completed"
+
+msgid "Отклонено"
+msgstr "Rejected"
+
+msgid "Просрочено"
+msgstr "Overdue"
+
+msgid "Повторные"
+msgstr "Repeated"
+
+msgid "Без ответа"
+msgstr "Unanswered"
+
+msgid "Обращения по статусам"
+msgstr "Appeals by status"
+
+msgid "Обращения по ответственным"
+msgstr "Appeals by assignee"
+
+msgid "Статистика по статусам"
+msgstr "Status statistics"
+
+msgid "Количество"
+msgstr "Count"
+
+msgid "Данных нет."
+msgstr "No data."
+
+msgid "Количество обращений"
+msgstr "Number of appeals"
+
+msgid "Вход"
+msgstr "Login"
+
+msgid "Вход в систему"
+msgstr "Log in"
+
+msgid "Неверное имя пользователя или пароль."
+msgstr "Invalid username or password."
+
+msgid "У вашей учетной записи нет доступа к этой странице."
+msgstr "Your account does not have access to this page."
+
+msgid "Имя пользователя"
+msgstr "Username"
+
+msgid "Пароль"
+msgstr "Password"
+
+msgid "из"
+msgstr "of"
+
+msgid "После отправки вы получите регистрационный номер и срок рассмотрения."
+msgstr "After submitting, you will receive a reference number and a review deadline."
+
+msgid "Перейти к содержанию"
+msgstr "Skip to content"
